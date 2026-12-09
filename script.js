@@ -1,11 +1,11 @@
 // Add each public Tinkercad share URL to the matching shareUrl field below.
 const projects = [
-  { name: 'Super Kieran-Vihelmo', shareUrl: 'https://www.tinkercad.com/things/gCfc5qCOkjp-super-kieran-vihelmo?sharecode=hcksAlTXi9F3Xs9J3IAPOlS8co7QK-MkdhEIhBuFfgk', image: 'assets/super-kieran-vihelmo.png' },
-  { name: 'Daring Amberis-Wluff', shareUrl: 'https://www.tinkercad.com/things/lQPprhOgSvf-daring-amberis-wluff?sharecode=aB5yIV6MKs2HMTwAZYMEpmzwjSj2JqCnuJfGtod4zyQ', image: 'assets/daring-amberis-wluff.png' },
-  { name: 'Brave Kieran-Waasa', shareUrl: 'https://www.tinkercad.com/things/1XdNoR8ZlhJ-brave-kieran-waasa?sharecode=qo73sxbNEiRR6MJHhpFKVKxyRKwykydm29FqvXzZ_uw', image: 'assets/brave-kieran-waasa.png' },
-  { name: 'Fantastic Esboo', shareUrl: 'https://www.tinkercad.com/things/eA8XekMbrF8-fantastic-esboo?sharecode=dKS7oyrMHxMFYnwth3PgpUej_YR-QiQT8SZf0Z7bnis', image: 'assets/fantastic-esboo.png' },
-  { name: 'Glorious Maimu-Elzing', shareUrl: 'https://www.tinkercad.com/things/1tl3WimtkGm-glorious-maimu-elzing?sharecode=9w41nF_QW-NBbm3cLSjQho49yu0TACdc9iFGFtWDK_c', image: 'assets/glorious-maimu-elzing.png' },
-  { name: 'Surprising Lutlia-Tumelo', shareUrl: 'https://www.tinkercad.com/things/40WxdW48wjD-surprising-luulia-tumelo?sharecode=WL7i5z58EB_KjWI0debOhFLExJaJknLppZ9C2jubTBs', image: 'assets/surprising-lutlia-tumelo.png' }
+  { title: { fr: 'Éclairage automatique selon la luminosité', en: 'Automatic light control by brightness', ar: 'إضاءة تلقائية حسب شدة الضوء' }, shareUrl: 'https://www.tinkercad.com/things/gCfc5qCOkjp-super-kieran-vihelmo?sharecode=hcksAlTXi9F3Xs9J3IAPOlS8co7QK-MkdhEIhBuFfgk', image: 'assets/super-kieran-vihelmo.png' },
+  { title: { fr: 'LED commandée par une résistance variable', en: 'LED controlled by a variable resistor', ar: 'التحكم في LED بمقاومة متغيرة' }, shareUrl: 'https://www.tinkercad.com/things/lQPprhOgSvf-daring-amberis-wluff?sharecode=aB5yIV6MKs2HMTwAZYMEpmzwjSj2JqCnuJfGtod4zyQ', image: 'assets/daring-amberis-wluff.png' },
+  { title: { fr: 'Alarme sonore avec buzzer et LED', en: 'Buzzer and LED alert', ar: 'إنذار صوتي باستعمال الجرس وLED' }, shareUrl: 'https://www.tinkercad.com/things/1XdNoR8ZlhJ-brave-kieran-waasa?sharecode=qo73sxbNEiRR6MJHhpFKVKxyRKwykydm29FqvXzZ_uw', image: 'assets/brave-kieran-waasa.png' },
+  { title: { fr: 'Afficheur numérique à 7 segments', en: 'Arduino 7-segment display', ar: 'شاشة أردوينو بسبعة أجزاء' }, shareUrl: 'https://www.tinkercad.com/things/eA8XekMbrF8-fantastic-esboo?sharecode=dKS7oyrMHxMFYnwth3PgpUej_YR-QiQT8SZf0Z7bnis', image: 'assets/fantastic-esboo.png' },
+  { title: { fr: 'Signalisation par LED avec bouton poussoir', en: 'Push-button LED signal', ar: 'إشارة LED بزر ضغط' }, shareUrl: 'https://www.tinkercad.com/things/1tl3WimtkGm-glorious-maimu-elzing?sharecode=9w41nF_QW-NBbm3cLSjQho49yu0TACdc9iFGFtWDK_c', image: 'assets/glorious-maimu-elzing.png' },
+  { title: { fr: 'Affichage sur écran LCD', en: 'Arduino LCD display', ar: 'عرض على شاشة LCD' }, shareUrl: 'https://www.tinkercad.com/things/40WxdW48wjD-surprising-luulia-tumelo?sharecode=WL7i5z58EB_KjWI0debOhFLExJaJknLppZ9C2jubTBs', image: 'assets/surprising-lutlia-tumelo.png' }
 ];
 
 const copy = {
@@ -24,7 +24,8 @@ function render() {
   const t = copy[language];
   const query = search.value.trim().toLowerCase();
   const visible = projects.filter(project => {
-    const matchesText = project.name.toLowerCase().includes(query);
+    const searchableTitle = Object.values(project.title).join(' ').toLowerCase();
+    const matchesText = searchableTitle.includes(query);
     const matchesFilter = activeFilter === 'all' || Boolean(project.shareUrl);
     return matchesText && matchesFilter;
   });
@@ -32,9 +33,9 @@ function render() {
     const hasLink = /^https:\/\//i.test(project.shareUrl);
     const href = hasLink ? `href="${escapeAttribute(project.shareUrl)}" target="_blank" rel="noopener noreferrer"` : '';
     return `<article class="project-card">
-      <div class="preview"><span class="preview-tag">${t.circuit}</span><img class="circuit-photo" src="${escapeAttribute(project.image)}" alt="${escapeHTML(project.name)}" onerror="this.remove()"><div class="mini-board">ARDUINO&nbsp; UNO</div><i class="pin pin-one"></i><i class="pin pin-two"></i></div>
+      <div class="preview"><span class="preview-tag">${t.circuit}</span><img class="circuit-photo" src="${escapeAttribute(project.image)}" alt="${escapeHTML(project.title[language])}" onerror="this.remove()"><div class="mini-board">ARDUINO&nbsp; UNO</div><i class="pin pin-one"></i><i class="pin pin-two"></i></div>
       <div class="card-content"><div class="card-topline"><span class="card-index">PROJECT ${String(projects.indexOf(project)+1).padStart(2,'0')}</span><span class="card-badge ${hasLink?'ready':''}">${hasLink?t.ready:t.pending}</span></div>
-      <h3>${escapeHTML(project.name)}</h3><p>${language==='ar'?'محاكاة دائرة إلكترونية على أردوينو.':'Simulation de circuit électronique avec Arduino.'}</p>
+      <h3>${escapeHTML(project.title[language])}</h3><p>${language==='ar'?'محاكاة دائرة إلكترونية على أردوينو.':'Simulation de circuit électronique avec Arduino.'}</p>
       <div class="card-actions"><a class="text-link ${hasLink?'':'disabled'}" ${href} ${hasLink?'':'aria-disabled="true"'}>${hasLink?t.view:t.missing} <span aria-hidden="true">${hasLink?'↗':'＋'}</span></a><span>Tinkercad</span></div></div></article>`;
   }).join('');
   emptyState.hidden = visible.length > 0;
